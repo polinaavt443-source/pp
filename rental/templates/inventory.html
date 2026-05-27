@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Весь инвентарь</h1>
+<div style="display: grid; grid-template-columns: repeat(3,1fr); gap:20px">
+    {% for item in items %}
+    <div style="background:white; padding:15px; border-radius:10px">
+        <h3>{{ item.name }}</h3>
+        <p>{{ item.type }}</p>
+        <p>{{ item.price }} руб/день</p>
+        <a href="/add-to-cart/{{ item.uid }}/" class="btn">В корзину</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

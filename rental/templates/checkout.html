@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Оформление заказа</h1>
+<form method="post">
+    {% csrf_token %}
+    <p><input type="text" name="full_name" placeholder="ФИО" required style="width:100%; padding:10px"></p>
+    <p><input type="tel" name="phone" placeholder="Телефон" required style="width:100%; padding:10px"></p>
+    <button type="submit">Подтвердить заказ</button>
+</form>
+{% endblock %}

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Горнолыжный прокат</title>
+</head>
+<body>
+    <h1>Инвентарь для проката</h1>
+    <ul>
+        {% for item in items %}
+            <li>{{ item.name }} ({{ item.type }}) — {{ item.price }} руб.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

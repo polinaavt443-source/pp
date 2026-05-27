@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Регистрация{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 0 auto;">
+    <h1>Регистрация</h1>
+    <form method="post">
+        {% csrf_token %}
+
+        <div>
+            <label>Имя пользователя (логин)</label>
+            <input type="text" name="username" required>
+            <small>Только буквы, цифры и @/./+/-/_</small>
+        </div>
+
+        <div>
+            <label>ФИО</label>
+            <input type="text" name="full_name" required>
+        </div>
+
+        <div>
+            <label>Телефон</label>
+            <input type="tel" name="phone" required placeholder="+7 (XXX) XXX-XX-XX">
+        </div>
+
+        <div>
+            <label>Паспортные данные</label>
+            <textarea name="passport_data" rows="3" required placeholder="Серия, номер"></textarea>
+        </div>
+
+        <div>
+            <label>Пароль</label>
+            <input type="password" name="password1" required>
+        </div>
+
+        <div>
+            <label>Подтверждение пароля</label>
+            <input type="password" name="password2" required>
+        </div>
+
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+    <p style="margin-top: 15px;">Уже есть аккаунт? <a href="/login/">Войдите</a></p>
+</div>
+{% endblock %}

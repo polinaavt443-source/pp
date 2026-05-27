@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}{{ client.full_name }}{% endblock %}
+{% block content %}
+    <div class="card">
+        <h1>{{ client.full_name }}</h1>
+        <p><strong>Паспорт:</strong> {{ client.passport_data }}</p>
+        <p><strong>Телефон:</strong> {{ client.phone }}</p>
+        
+        <h2>Договоры клиента</h2>
+        {% for contract in contracts %}
+        <div style="border-left: 3px solid #667eea; padding-left: 15px; margin: 10px 0;">
+            <p>Договор №{{ contract.uid }} от {{ contract.contract_date }}</p>
+            <p>Залог: {{ contract.deposit_amount }} руб</p>
+            <a href="/contracts/{{ contract.uid }}/">Подробнее</a>
+        </div>
+        {% empty %}
+        <p>Нет договоров</p>
+        {% endfor %}
+    </div>
+{% endblock %}

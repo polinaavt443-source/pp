@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Личный кабинет{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Личный кабинет</h1>
+    <form method="post">
+        {% csrf_token %}
+        <h3>Данные клиента</h3>
+        <input type="text" name="full_name" placeholder="ФИО" value="{{ client.full_name|default:'' }}" required>
+        <input type="tel" name="phone" placeholder="Телефон" value="{{ client.phone|default:'' }}" required>
+        <textarea name="passport_data" placeholder="Паспортные данные" rows="3" required>{{ client.passport_data|default:'' }}</textarea>
+        <button type="submit">Сохранить</button>
+    </form>
+    
+    {% if client %}
+    <div style="margin-top: 20px;">
+        <h3>Ваши договоры</h3>
+        <a href="/contracts/" class="btn">Посмотреть все договоры</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

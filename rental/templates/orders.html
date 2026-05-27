@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Мои заказы</h1>
+{% for order in orders %}
+<div style="background:white; padding:15px; margin-bottom:20px; border-radius:10px">
+    <p><strong>Заказ №{{ order.uid }}</strong> от {{ order.order_date }}</p>
+    <p>Клиент: {{ order.full_name }}, тел: {{ order.phone }}</p>
+    <p>Сумма: {{ order.total_price }} руб, Залог: {{ order.deposit }} руб</p>
+    <p>Статус: 
+        {% if order.status == 'new' %}🆕 Новый
+        {% elif order.status == 'active' %}✅ Активен
+        {% elif order.status == 'completed' %}🏁 Завершен
+        {% endif %}
+    </p>
+    <details>
+        <summary>Состав заказа</summary>
+        <ul>
+        {% for item in order.items.all %}
+            <li>{{ item.inventory.name }} x{{ item.quantity }} = {{ item.price_at_time }} руб/день</li>
+        {% endfor %}
+        </ul>
+    </details>
+</div>
+{% empty %}
+<p>У вас пока нет заказов</p>
+{% endfor %}
+{% endblock %}

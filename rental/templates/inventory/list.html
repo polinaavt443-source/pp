@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Инвентарь{% endblock %}
+{% block content %}
+    <h1>Наш инвентарь</h1>
+    <div class="grid">
+        {% for item in items %}
+        <div class="card">
+            <h3>{{ item.name }}</h3>
+            <p><strong>Тип:</strong> {{ item.type }}</p>
+            <p><strong>Цена:</strong> {{ item.price }} руб/день</p>
+            <a href="/inventory/{{ item.uid }}/" class="btn">Подробнее</a>
+        </div>
+        {% empty %}
+        <div class="card">Нет доступного инвентаря</div>
+        {% endfor %}
+    </div>
+{% endblock %}

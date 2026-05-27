@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Договоры проката{% endblock %}
+{% block content %}
+    <h1>Договоры проката</h1>
+    <div class="grid">
+        {% for contract in contracts %}
+        <div class="card">
+            <h3>Договор №{{ contract.uid }}</h3>
+            <p><strong>Клиент:</strong> {{ contract.client.full_name }}</p>
+            <p><strong>Дата:</strong> {{ contract.contract_date }}</p>
+            <p><strong>Залог:</strong> {{ contract.deposit_amount }} руб</p>
+            <a href="/contracts/{{ contract.uid }}/" class="btn">Подробнее</a>
+        </div>
+        {% empty %}
+        <div class="card">Нет договоров</div>
+        {% endfor %}
+    </div>
+{% endblock %}

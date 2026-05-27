@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Возврат инвентаря{% endblock %}
+{% block content %}
+    <div class="card">
+        <h1>Возврат инвентаря по договору №{{ contract.uid }}</h1>
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="inventory_id" placeholder="ID инвентаря" required>
+            <textarea name="defect_description" placeholder="Описание дефектов"></textarea>
+            <label>
+                <input type="checkbox" name="return_deposit">
+                Вернуть залог
+            </label>
+            <button type="submit">Оформить возврат</button>
+        </form>
+    </div>
+{% endblock %}

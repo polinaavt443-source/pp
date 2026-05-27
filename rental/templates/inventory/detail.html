@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}{{ item.name }}{% endblock %}
+{% block content %}
+    <div class="card">
+        <h1>{{ item.name }}</h1>
+        <p><strong>Тип:</strong> {{ item.type }}</p>
+        <p><strong>Цена:</strong> {{ item.price }} руб/день</p>
+        <a href="/contracts/create/" class="btn">Оформить прокат</a>
+        <a href="/inventory/" class="btn" style="background: #999;">Назад</a>
+    </div>
+{% endblock %}

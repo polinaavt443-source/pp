@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Новый договор{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Оформление договора проката</h1>
+
+    {% if client.full_name %}
+    <div style="background: #e6f7ff; padding: 15px; margin-bottom: 20px; border-radius: 8px;">
+        <h3>Ваши данные</h3>
+        <p><strong>ФИО:</strong> {{ client.full_name }}</p>
+        <p><strong>Телефон:</strong> {{ client.phone }}</p>
+        <p><strong>Паспорт:</strong> {{ client.passport_data }}</p>
+        <small>Если данные неверны, <a href="/profile/">отредактируйте профиль</a></small>
+    </div>
+    {% else %}
+    <div style="background: #fff3cd; padding: 15px; margin-bottom: 20px; border-radius: 8px;">
+        <p>⚠️ Сначала заполните <a href="/profile/">профиль клиента</a></p>
+    </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <h3>Данные сотрудника</h3>
+        <input type="text" name="employee_name" placeholder="ФИО сотрудника" required>
+
+        <h3>Выберите инвентарь</h3>
+        {% for item in inventory %}
+        <label style="display: block; margin: 10px 0;">
+            <input type="checkbox" name="inventory_ids" value="{{ item.uid }}">
+            {{ item.name }} - {{ item.price }} руб/день
+        </label>
+        {% endfor %}
+
+        <h3>Залоговая сумма</h3>
+        <input type="number" name="deposit" step="0.01" placeholder="Сумма залога" required>
+
+        <button type="submit">Создать договор</button>
+    </form>
+</div>
+{% endblock %}
